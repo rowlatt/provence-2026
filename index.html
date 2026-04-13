@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provence · April 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #E8D5CC;
+    --card: #F0F2EE;
+    --accent: #8FAF8A;
+    --text: #1A1A1A;
+    --text-secondary: #4A4A4A;
+    --badge-booked-bg: #D4EDDA;
+    --badge-booked-text: #276534;
+    --badge-action-bg: #D0E4F7;
+    --badge-action-text: #1A4E8A;
+    --badge-cash-bg: #FEF3CD;
+    --badge-cash-text: #7D5200;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    margin-top: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-places {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.78);
+    margin-top: 0.5rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN CONTAINER ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── HOUSE INTRO ── */
+  .house-intro {
+    padding: 4rem 0 2rem;
+  }
+  .house-intro .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .house-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .house-address {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .house-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  .house-images img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  /* ── BOTANICAL SVG DIVIDER ── */
+  .botanical-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin: 2rem 0;
+  }
+  .botanical-divider svg {
+    display: block;
+    width: 100%;
+  }
+
+  /* ── DAY SECTION ── */
+  .day-section {
+    margin-bottom: 3rem;
+  }
+  .day-header-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    display: block;
+  }
+  .day-card {
+    background: var(--card);
+    border-radius: 0 0 10px 10px;
+    padding: 2rem 2.5rem 2.5rem;
+    box-shadow: 0 2px 16px rgba(26,26,26,0.06);
+    border: 1px solid rgba(143,175,138,0.18);
+    border-top: none;
+  }
+  .day-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .day-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* ── DAY INTRO ── */
+  .day-intro {
+    background: rgba(143,175,138,0.07);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 1.1rem 1.3rem 1.1rem 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .day-intro-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    color: var(--text);
+    font-weight: 400;
+    line-height: 1.75;
+    margin-bottom: 0;
+  }
+  .day-intro-text + .day-intro-text {
+    margin-top: 0.75rem;
+  }
+  .day-intro-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.65;
+    margin-top: 0.85rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .day-intro-note .dot {
+    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .day-intro-extra {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.65;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(143,175,138,0.25);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 104px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0.45;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 0 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-time {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    padding-top: 0.15rem;
+    text-align: right;
+    line-height: 1.4;
+    padding-right: 1rem;
+    white-space: nowrap;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 98px;
+    top: 0.35rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2.5px solid var(--accent);
+    z-index: 1;
+  }
+  .timeline-content {
+    padding-left: 1rem;
+  }
+  .timeline-event {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .timeline-detail {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-top: 0.25rem;
+    line-height: 1.55;
+  }
+  .timeline-detail strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.18em 0.65em;
+    border-radius: 999px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+  .badge-booked { background: var(--badge-booked-bg); color: var(--badge-booked-text); }
+  .badge-action { background: var(--badge-action-bg); color: var(--badge-action-text); }
+  .badge-cash   { background: var(--badge-cash-bg);   color: var(--badge-cash-text); }
+
+  /* ── INLINE IMAGE PAIRS / SINGLES ── */
+  .event-image {
+    margin-top: 0.75rem;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .event-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+  .event-image-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .event-image-pair img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  /* ── OPTIONS BLOCK ── */
+  .options-block {
+    margin-top: 0.5rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 0.75rem;
+  }
+  .option-row {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.2rem;
+    font-weight: 300;
+  }
+  .option-row strong { font-weight: 500; color: var(--text); }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 3rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  .footer-rule {
+    border: none;
+    border-top: 1.5px solid var(--accent);
+    max-width: 300px;
+    margin: 0 auto 1.5rem;
+    opacity: 0.6;
+  }
+  .footer-botanical {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .footer-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 300;
+    opacity: 0.7;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .day-card { padding: 1.5rem 1.25rem 2rem; }
+    .timeline::before { left: 76px; }
+    .timeline-item { grid-template-columns: 76px 1fr; }
+    .timeline-dot { left: 70px; }
+    .timeline-time { padding-right: 0.6rem; }
+    .timeline-time { font-size: 0.7rem; }
+    .house-images { grid-template-columns: repeat(2, 1fr); }
+    .event-image-pair { grid-template-columns: 1fr; }
+    .day-header-image { height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776118850/paul-cezanne-mont-saint-victoire-1888_w5onrn.jpg" alt="Provence hero — Cézanne, Mont Sainte-Victoire">
+  <div class="hero-overlay">
+    <h1 class="hero-title">Provence</h1>
+    <p class="hero-subtitle">15 – 20 April 2026</p>
+    <p class="hero-places">Puyricard &nbsp;·&nbsp; Marseille &nbsp;·&nbsp; Cassis &nbsp;·&nbsp; Luberon &nbsp;·&nbsp; Aix-en-Provence</p>
+  </div>
+</section>
+
+<!-- ═══════════════ HOUSE INTRO ═══════════════ -->
+<div class="container">
+  <div class="house-intro">
+    <p class="section-label">Our home</p>
+    <h2>The House</h2>
+    <p class="house-address">2730 Chemin du Grand Saint-Jean, Aix-en-Provence 13540</p>
+    <div class="house-images">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776117969/aix_house_qhikyc.avif" alt="House exterior">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776117968/aix_bedroom_bco7dq.avif" alt="House bedroom">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776117968/aix_house2_kijtnh.avif" alt="House interior">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776117968/aix_house_4_azym8g.avif" alt="House garden">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_114859_sxqdpm.png" alt="House exterior overview">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078794/Screenshot_2026-04-13_114714_mzkaca.png" alt="House terrace">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078794/Screenshot_2026-04-13_114625_klr6xy.png" alt="House vineyard">
+      <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078794/Screenshot_2026-04-13_115056_yhhqvw.png" alt="House original bedroom">
+    </div>
+  </div>
+</div>
+
+<!-- botanical divider 1 -->
+<div class="botanical-divider">
+  <svg viewBox="0 0 900 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g fill="none">
+      <!-- large leaf left -->
+      <ellipse cx="110" cy="38" rx="90" ry="22" fill="#8FAF8A" opacity="0.22" transform="rotate(-12 110 38)"/>
+      <ellipse cx="110" cy="38" rx="55" ry="12" fill="#8FAF8A" opacity="0.18" transform="rotate(-12 110 38)"/>
+      <!-- stem left -->
+      <line x1="30" y1="52" x2="190" y2="26" stroke="#8FAF8A" stroke-width="1.5" opacity="0.35"/>
+      <!-- small leaf cluster center-left -->
+      <ellipse cx="310" cy="32" rx="44" ry="14" fill="#C4D9C1" opacity="0.28" transform="rotate(8 310 32)"/>
+      <ellipse cx="270" cy="40" rx="32" ry="10" fill="#8FAF8A" opacity="0.2" transform="rotate(-6 270 40)"/>
+      <!-- berry dots center -->
+      <circle cx="450" cy="30" r="5" fill="#8FAF8A" opacity="0.35"/>
+      <circle cx="465" cy="22" r="3.5" fill="#8FAF8A" opacity="0.28"/>
+      <circle cx="478" cy="34" r="4" fill="#C4D9C1" opacity="0.4"/>
+      <circle cx="440" cy="20" r="3" fill="#8FAF8A" opacity="0.22"/>
+      <!-- stem center -->
+      <path d="M420 52 Q450 15 480 48" stroke="#8FAF8A" stroke-width="1.2" fill="none" opacity="0.3"/>
+      <!-- leaf cluster right -->
+      <ellipse cx="620" cy="36" rx="50" ry="15" fill="#8FAF8A" opacity="0.2" transform="rotate(-8 620 36)"/>
+      <ellipse cx="660" cy="28" rx="38" ry="11" fill="#C4D9C1" opacity="0.25" transform="rotate(10 660 28)"/>
+      <!-- large leaf right -->
+      <ellipse cx="800" cy="35" rx="85" ry="20" fill="#8FAF8A" opacity="0.22" transform="rotate(10 800 35)"/>
+      <line x1="730" y1="50" x2="870" y2="24" stroke="#8FAF8A" stroke-width="1.5" opacity="0.3"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════ DAY 1 ═══════════════ -->
+<div class="container">
+  <div class="day-section">
+    <img class="day-header-image" src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776117221/Marseille_Old_Port_fnlx9c.webp" alt="Day 1 header — Marseille Old Port">
+    <div class="day-card">
+      <p class="day-label">Day 1</p>
+      <h2 class="day-title">Wednesday 15 April</h2>
+      <p class="day-subtitle">Stansted → Marseille → The House</p>
+
+      <div class="day-intro">
+        <p class="day-intro-text">First stop — Marseille. Lunch right on the old port, a wander through Le Panier (Marseille's oldest and most characterful neighbourhood), and an incredible underground cave museum with prehistoric paintings before heading to the house for the first time. It's a long travel day so pace yourselves — the good stuff starts properly tomorrow.</p>
+        <p class="day-intro-note"><span class="dot">·</span><span>Don't forget: Comfortable shoes, a layer for the cave (it's cool inside), Euros in cash, and something for the flight.</span></p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-time">07:15</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Depart 10 Aubert Road</div>
+            <div class="timeline-detail">~1 hour drive to Stansted</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">08:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Stansted Airport <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">
+              Short Stay Premium Orange Zone<br>
+              <strong>Ref</strong> STN-STN_SS_Premium-45928288 &nbsp;·&nbsp; <strong>Reg</strong> EF67UTH<br>
+              ANPR barrier entry — do not press for ticket · Follow airport signs for Orange Zone
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">10:05</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Gate closes — FR1468 <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">Ryanair · Departs 10:35</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">13:35</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Land Marseille T2 (MRS)</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">13:50</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Europcar — Fiat Tipo or similar <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">
+              <strong>Ref</strong> FR960303330 &nbsp;/&nbsp; <strong>Conf</strong> 1200478200<br>
+              Aéroport de Marseille Provence, Marignane 13700<br>
+              <strong>Tel</strong> +33 0 977403252<br>
+              5 passengers · 3 bags · Manual · A/C
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">14:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Q-Park Vieux Port / Hôtel de Ville <span class="badge badge-action">To Action</span></div>
+            <div class="timeline-detail">Not pre-booked, plate unknown at time of booking</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">15:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Lunch — Au Doyen <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">176 Quai du Port, 13002 Marseille</div>
+            <div class="event-image">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_115310_nvzeps.png" alt="Au Doyen lunch">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">16:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Wander Le Panier</div>
+            <div class="timeline-detail">Marseille's oldest quarter</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">16:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Cosquer Méditerranée <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">4 tickets: 2 adults, 2 children · ~1.5–2 hours</div>
+            <div class="event-image">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078794/Screenshot_2026-04-13_115451_vg8djr.png" alt="Cosquer cave">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">18:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Carrefour Aix-en-Provence</div>
+            <div class="timeline-detail">Supplies run — open until 9pm</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">19:45</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Arrive at the house</div>
+            <div class="timeline-detail">2730 Chemin du Grand Saint-Jean, Aix-en-Provence 13540</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- botanical divider 2 -->
+<div class="botanical-divider">
+  <svg viewBox="0 0 900 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g fill="none">
+      <ellipse cx="80" cy="32" rx="65" ry="16" fill="#C4D9C1" opacity="0.3" transform="rotate(6 80 32)"/>
+      <ellipse cx="160" cy="24" rx="42" ry="11" fill="#8FAF8A" opacity="0.22" transform="rotate(-10 160 24)"/>
+      <line x1="50" y1="44" x2="200" y2="18" stroke="#8FAF8A" stroke-width="1.2" opacity="0.3"/>
+      <circle cx="340" cy="26" r="4.5" fill="#8FAF8A" opacity="0.32"/>
+      <circle cx="354" cy="18" r="3" fill="#C4D9C1" opacity="0.38"/>
+      <circle cx="330" cy="16" r="3.5" fill="#8FAF8A" opacity="0.25"/>
+      <path d="M310 48 Q340 10 370 44" stroke="#8FAF8A" stroke-width="1.2" fill="none" opacity="0.28"/>
+      <ellipse cx="500" cy="30" rx="70" ry="18" fill="#8FAF8A" opacity="0.16" transform="rotate(-5 500 30)"/>
+      <ellipse cx="540" cy="22" rx="40" ry="10" fill="#C4D9C1" opacity="0.22" transform="rotate(8 540 22)"/>
+      <line x1="440" y1="46" x2="600" y2="20" stroke="#8FAF8A" stroke-width="1.2" opacity="0.28"/>
+      <ellipse cx="740" cy="34" rx="80" ry="19" fill="#8FAF8A" opacity="0.2" transform="rotate(7 740 34)"/>
+      <circle cx="840" cy="22" r="5" fill="#8FAF8A" opacity="0.3"/>
+      <circle cx="855" cy="30" r="3.5" fill="#C4D9C1" opacity="0.35"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════ DAY 2 ═══════════════ -->
+<div class="container">
+  <div class="day-section">
+    <img class="day-header-image" src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776117341/cassis-hd_knlsbt.jpg" alt="Day 2 header — Cassis">
+    <div class="day-card">
+      <p class="day-label">Day 2</p>
+      <h2 class="day-title">Thursday 17 April</h2>
+      <p class="day-subtitle">Cassis &amp; the Calanques</p>
+
+      <div class="day-intro">
+        <p class="day-intro-text">The big one. An early start for one of the most spectacular walks in France — turquoise water, towering white limestone cliffs, and pine-scented trails above the Mediterranean. No facilities on the route so everyone needs to come prepared.</p>
+        <p class="day-intro-note"><span class="dot">·</span><span>Don't forget: Sturdy closed shoes — absolutely essential, no exceptions. At least 1.5 litres of water each. Sunscreen, sunglasses and a hat. Snacks for the trail. Cash for the car park (~€10). Swimwear if you fancy a dip. Camera — you'll want it.</span></p>
+        <p class="day-intro-extra">Back at the house mid-afternoon — rest up, play tennis, get the cards out, or get everyone involved in cooking supper from the market haul.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-time">07:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Depart house</div>
+            <div class="timeline-detail">~35 min drive to Cassis</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">08:05</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Parking Calanque Port-Miou <span class="badge badge-cash">Cash ~€10</span></div>
+            <div class="timeline-detail">Arrive early — fills fast</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">08:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Calanques walk — Port-Miou → Port-Pin → En-Vau</div>
+            <div class="timeline-detail">No facilities — bring water and good shoes</div>
+            <div class="options-block">
+              <div class="option-row"><strong>Option A:</strong> Clifftop viewpoint — ~1.5–2 hrs · moderate</div>
+              <div class="option-row"><strong>Option B:</strong> Full descent to beach — ~3–3.5 hrs · strenuous</div>
+            </div>
+            <div class="event-image-pair">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078794/Screenshot_2026-04-13_115542_jvnt09.png" alt="Calanque Port-Pin">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_115624_alkjyg.png" alt="Calanques">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">11:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Drive into Cassis harbour</div>
+            <div class="timeline-detail">~10 min from car park</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">13:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Lunch — Brasserie Le Golfe <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">3 Place du Grand Carnot, Cassis · Request south-facing terrace table</div>
+            <div class="event-image">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_115651_qzoea4.png" alt="Cassis lunch">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Afternoon</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Return to Aix-en-Provence house</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- botanical divider 3 -->
+<div class="botanical-divider">
+  <svg viewBox="0 0 900 58" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g fill="none">
+      <ellipse cx="130" cy="36" rx="100" ry="22" fill="#8FAF8A" opacity="0.18" transform="rotate(-8 130 36)"/>
+      <ellipse cx="100" cy="28" rx="55" ry="13" fill="#C4D9C1" opacity="0.24" transform="rotate(-14 100 28)"/>
+      <line x1="20" y1="50" x2="220" y2="22" stroke="#8FAF8A" stroke-width="1.4" opacity="0.32"/>
+      <path d="M400 50 Q430 12 460 46" stroke="#8FAF8A" stroke-width="1.2" fill="none" opacity="0.3"/>
+      <circle cx="430" cy="20" r="4" fill="#8FAF8A" opacity="0.3"/>
+      <circle cx="420" cy="12" r="3" fill="#C4D9C1" opacity="0.35"/>
+      <circle cx="443" cy="28" r="3.5" fill="#8FAF8A" opacity="0.25"/>
+      <ellipse cx="640" cy="30" rx="72" ry="17" fill="#C4D9C1" opacity="0.22" transform="rotate(6 640 30)"/>
+      <ellipse cx="680" cy="22" rx="44" ry="11" fill="#8FAF8A" opacity="0.2" transform="rotate(-6 680 22)"/>
+      <ellipse cx="820" cy="38" rx="70" ry="17" fill="#8FAF8A" opacity="0.2" transform="rotate(9 820 38)"/>
+      <line x1="760" y1="50" x2="880" y2="26" stroke="#8FAF8A" stroke-width="1.2" opacity="0.28"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════ DAY 3 ═══════════════ -->
+<div class="container">
+  <div class="day-section">
+    <img class="day-header-image" src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776118353/loumarin_village_d66kzg.jpg" alt="Day 3 header — Lourmarin village">
+    <div class="day-card">
+      <p class="day-label">Day 3</p>
+      <h2 class="day-title">Friday 18 April</h2>
+      <p class="day-subtitle">Lourmarin &amp; Roussillon</p>
+
+      <div class="day-intro">
+        <p class="day-intro-text">A slower morning — one of Provence's best markets in a beautiful village, lunch in the square, then the otherworldly ochre landscape at Roussillon in the afternoon. Fair warning: the rust-red dust at Roussillon will stain light clothing, so dress accordingly.</p>
+        <p class="day-intro-note"><span class="dot">·</span><span>Don't forget: Closed shoes for the ochre trail (mandatory). Wear something you don't mind getting dusty — the ochre gets everywhere. Sunscreen and hats. A bag for market shopping. Cash for the trail (~€3.50 each).</span></p>
+        <p class="day-intro-extra">Back at the house late afternoon — lay out the market finds, open a rosé, play some games, do some sketching in the garden, or get everyone cooking supper together.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-time">09:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Depart house</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">10:15</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Lourmarin market</div>
+            <div class="timeline-detail">Friday 8am–1pm · ~150 stalls</div>
+            <div class="event-image-pair">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_115721_csesjs.png" alt="Lourmarin market">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_115751_c7livp.png" alt="Lourmarin market stalls">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">12:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Lunch — Café Gaby, Lourmarin <span class="badge badge-action">Call Ahead</span></div>
+            <div class="timeline-detail">+33 4 90 68 38 42</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">14:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Roussillon — Sentier des Ocres</div>
+            <div class="timeline-detail">Long trail · ~€3.50pp · Closed footwear essential · Bonnieux optional if time permits</div>
+            <div class="event-image">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_115840_-_Copy_koxe2a.png" alt="Ochre trail Roussillon">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">15:45</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Return to Aix-en-Provence house</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- botanical divider 4 -->
+<div class="botanical-divider">
+  <svg viewBox="0 0 900 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g fill="none">
+      <ellipse cx="60" cy="30" rx="52" ry="14" fill="#8FAF8A" opacity="0.22" transform="rotate(10 60 30)"/>
+      <circle cx="220" cy="24" r="5" fill="#8FAF8A" opacity="0.3"/>
+      <circle cx="234" cy="16" r="3.5" fill="#C4D9C1" opacity="0.38"/>
+      <circle cx="210" cy="16" r="3" fill="#8FAF8A" opacity="0.22"/>
+      <path d="M200 48 Q225 8 248 44" stroke="#8FAF8A" stroke-width="1.2" fill="none" opacity="0.28"/>
+      <ellipse cx="430" cy="34" rx="90" ry="20" fill="#C4D9C1" opacity="0.2" transform="rotate(-6 430 34)"/>
+      <ellipse cx="390" cy="22" rx="50" ry="12" fill="#8FAF8A" opacity="0.18" transform="rotate(10 390 22)"/>
+      <line x1="320" y1="48" x2="510" y2="20" stroke="#8FAF8A" stroke-width="1.3" opacity="0.3"/>
+      <ellipse cx="700" cy="30" rx="65" ry="16" fill="#8FAF8A" opacity="0.2" transform="rotate(-9 700 30)"/>
+      <ellipse cx="840" cy="26" rx="50" ry="13" fill="#C4D9C1" opacity="0.24" transform="rotate(5 840 26)"/>
+      <line x1="780" y1="46" x2="900" y2="22" stroke="#8FAF8A" stroke-width="1.2" opacity="0.28"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════ DAY 4 ═══════════════ -->
+<div class="container">
+  <div class="day-section">
+    <img class="day-header-image" src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078796/Screenshot_2026-04-13_120120_-_Copy_yc4ies.png" alt="Day 4 header — Aix fountain">
+    <div class="day-card">
+      <p class="day-label">Day 4</p>
+      <h2 class="day-title">Saturday 19 April</h2>
+      <p class="day-subtitle">Aix-en-Provence</p>
+
+      <div class="day-intro">
+        <p class="day-intro-text">Market morning in one of the most beautiful towns in France, an hour in a stunning 18th century mansion turned art gallery, and the grandest dinner of the trip at a vineyard in the hills. The afternoon is unplanned — see how everyone feels.</p>
+        <p class="day-intro-note"><span class="dot">·</span><span>Don't forget: A bag for the market. Comfortable shoes for the morning. Smart-casual for dinner at Auberge La Coste — it's a special evening, make an effort!</span></p>
+        <p class="day-intro-extra">Saturday afternoon options: A bike ride from the house through the countryside, a walk on Mont Sainte-Victoire, or a long lazy afternoon in the garden before getting ready. No pressure — the dinner is the event.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-time">08:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Aix markets — Place Richelme + flower market</div>
+            <div class="timeline-detail">Open 8am–1pm · ~2 hours</div>
+            <div class="event-image-pair">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_120049_-_Copy_dxuxre.png" alt="Aix market">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078796/Screenshot_2026-04-13_120120_-_Copy_yc4ies.png" alt="Aix fountain">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">11:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Caumont Centre d'Art</div>
+            <div class="timeline-detail">
+              ~1 hour · Family ticket €20<br>
+              3 rue Joseph Cabassol · 2-min walk from market<br>
+              Exhibition: <em>Regards d'un collectionneur</em> · Walk-in, no booking required
+            </div>
+            <div class="event-image">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078795/Screenshot_2026-04-13_120018_-_Copy_rwe1ep.png" alt="Caumont interior">
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">12:15</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Lunch <span class="badge badge-action">To Decide</span></div>
+            <div class="timeline-detail">In town or at home · If in Aix: Le Mirabeau, Hôtel Negrecoste, Cours Mirabeau</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">Afternoon</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Back to house</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">20:15</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Dinner — Auberge La Coste, La Rotisserie <span class="badge badge-booked">Booked</span></div>
+            <div class="timeline-detail">2750 Rte de la Cride, 13610 Le Puy-Sainte-Réparade · ~15 min drive</div>
+            <div class="event-image-pair">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078796/Screenshot_2026-04-13_120231_-_Copy_saiv93.png" alt="La Coste colonnade">
+              <img src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776078796/Screenshot_2026-04-13_120340_-_Copy_rkjoet.png" alt="La Coste vineyard">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- botanical divider 5 -->
+<div class="botanical-divider">
+  <svg viewBox="0 0 900 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <g fill="none">
+      <ellipse cx="100" cy="34" rx="85" ry="19" fill="#8FAF8A" opacity="0.2" transform="rotate(-10 100 34)"/>
+      <line x1="24" y1="48" x2="200" y2="22" stroke="#8FAF8A" stroke-width="1.4" opacity="0.3"/>
+      <ellipse cx="260" cy="26" rx="48" ry="12" fill="#C4D9C1" opacity="0.26" transform="rotate(7 260 26)"/>
+      <circle cx="420" cy="22" r="4" fill="#8FAF8A" opacity="0.3"/>
+      <circle cx="408" cy="14" r="3" fill="#C4D9C1" opacity="0.35"/>
+      <circle cx="434" cy="14" r="3.5" fill="#8FAF8A" opacity="0.22"/>
+      <path d="M398 46 Q422 8 446 44" stroke="#8FAF8A" stroke-width="1.2" fill="none" opacity="0.28"/>
+      <ellipse cx="610" cy="32" rx="76" ry="18" fill="#C4D9C1" opacity="0.2" transform="rotate(-5 610 32)"/>
+      <ellipse cx="780" cy="28" rx="62" ry="15" fill="#8FAF8A" opacity="0.2" transform="rotate(8 780 28)"/>
+      <circle cx="870" cy="20" r="5" fill="#8FAF8A" opacity="0.28"/>
+      <circle cx="882" cy="30" r="3.5" fill="#C4D9C1" opacity="0.32"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════ DAY 5 ═══════════════ -->
+<div class="container">
+  <div class="day-section">
+    <img class="day-header-image" src="https://res.cloudinary.com/dutlag2tz/image/upload/v1776119171/marseille_tatvl5.webp" alt="Day 5 header — Marseille">
+    <div class="day-card">
+      <p class="day-label">Day 5</p>
+      <h2 class="day-title">Sunday 20 April</h2>
+      <p class="day-subtitle">Marseille &amp; Home</p>
+
+      <div class="day-intro">
+        <p class="day-intro-text">A gentle send-off — one last look at the Mediterranean at MuCEM, lunch by the Vieux-Port, then the drive to the airport. It goes fast so make the most of the morning.</p>
+        <p class="day-intro-note"><span class="dot">·</span><span>Don't forget: Leave the house tidy before the 10:30 departure. Passports and boarding passes out and ready. Allow time for the Europcar drop-off at Marignane. Be at the gate well before 16:50 — we're going home sun-kissed and well fed.</span></p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-time">10:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Depart house</div>
+            <div class="timeline-detail">~30 min drive to Marseille</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">11:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">MuCEM Marseille</div>
+            <div class="timeline-detail">Opens 11am Sundays · Mediterranean civilisations museum · ~1.5 hours</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">12:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Lunch near Vieux-Port</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">14:00</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Depart for airport</div>
+            <div class="timeline-detail">~30 min drive · Return car to Europcar Marignane</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">15:30</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">At Marseille Airport — latest</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-time">16:50</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-event">Ryanair FR6542 Marseille → Stansted <span class="badge badge-booked">Booked</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <hr class="footer-rule">
+  <div class="footer-botanical">
+    <svg width="60" height="44" viewBox="0 0 60 44" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="28" rx="26" ry="14" fill="#8FAF8A" opacity="0.28" transform="rotate(-12 30 28)"/>
+      <ellipse cx="18" cy="20" rx="16" ry="8" fill="#C4D9C1" opacity="0.35" transform="rotate(8 18 20)"/>
+      <ellipse cx="44" cy="18" rx="14" ry="7" fill="#8FAF8A" opacity="0.22" transform="rotate(-6 44 18)"/>
+      <line x1="30" y1="42" x2="30" y2="10" stroke="#8FAF8A" stroke-width="1.2" opacity="0.4"/>
+      <circle cx="30" cy="8" r="3" fill="#8FAF8A" opacity="0.35"/>
+    </svg>
+  </div>
+  <p class="footer-text">Provence &nbsp;·&nbsp; April 2026</p>
+</footer>
+
+</body>
+</html>
